@@ -4,6 +4,7 @@ using Content.Trauma.Shared.EntityFeatures.Contexts;
 using Content.Trauma.Shared.EntityFeatures.Features;
 using Content.Trauma.Shared.Procedural.Components;
 using Content.Trauma.Shared.Procedural.Systems;
+using Robust.Shared.Map.Components;
 
 namespace Content.Trauma.Shared.Procedural.Effects;
 
@@ -18,12 +19,19 @@ public sealed partial class ChunkFeature : EntityEffectBase<ChunkFeature>
 
 public sealed partial class ChunkFeatureEffectSystem : EntityEffectSystem<ProceduralChunkComponent, ChunkFeature>
 {
+    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private ProceduralSystem _procedural = default!;
     [Dependency] private FeatureSystem _features = default!;
 
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery;
+
     protected override void Effect(Entity<ProceduralChunkComponent> ent, ref EntityEffectEvent<ChunkFeature> args)
     {
-        if (_procedural.TryGetDeterministicRandom(ent.Comp.GridOwner, out var random))
-            _features.SpawnFeature(args.Effect.Feature, Transform(ent).Coordinates, new ChunkFeatureContext(ent.Comp.ChunkData), random);
+        if (!_gridQuery.TryComp(ent.Comp.GridOwner, out var gridComp)
+            || !_procedural.TryGetDeterministicRandom(ent.Comp.GridOwner, out var random))
+            return;
+
+        var coords = _map.GridTileToLocal(ent.Comp.GridOwner, gridComp, ent.Comp.ChunkData.Position + ent.Comp.RegionData.GridIndices);
+        _features.SpawnFeature(args.Effect.Feature, coords, new ChunkFeatureContext(ent.Comp.ChunkData), random);
     }
 }
