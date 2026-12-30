@@ -28,7 +28,9 @@
       - id: InsurgencyShipVariantTide
         weight: 30
       - id: InsurgencyShipVariantInsurgents
-        weight: 70
+        weight: 60
+      - id: InsurgencyShipVariantTank
+        weight: 10
 
 - type: entity
   parent: BaseGameRule
@@ -144,6 +146,13 @@
   components:
   - type: LoadMapRule
     gridPath: /Maps/_Trauma/Shuttles/tide_insurgents.yml
+
+- type: entity
+  parent: BaseInsurgencyRule
+  id: InsurgencyShipVariantTank
+  components:
+  - type: LoadMapRule
+    gridPath: /Maps/_Trauma/Shuttles/insurgenttank.yml
 
 - type: entity
   parent: BaseGameRule
