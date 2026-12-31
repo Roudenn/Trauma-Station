@@ -16,7 +16,7 @@ public sealed partial class ChunkSideFeaturePosition : FeaturePosition
         if (customContext is not ChunkFeatureContext chunkCtx)
             return Vector2.Zero;
 
-        var room = chunkCtx.ChunkData.Bounds;
+        var room = chunkCtx.ChunkData.GridBounds;
         var side = Side ?? (AvailableSides != null ? rand.Pick(AvailableSides) : RoomSides.None);
         switch (side)
         {

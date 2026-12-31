@@ -7,7 +7,7 @@ namespace Content.Trauma.Shared.Procedural.Components;
 /// Component added to every chunk entity of the generated dungeon.
 /// The entity with this component is spawned pre-emptively when a region was fully prepared,
 /// </summary>
-[RegisterComponent, NetworkedComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ProceduralRegionComponent : Component
 {
     /// <summary>
@@ -19,6 +19,6 @@ public sealed partial class ProceduralRegionComponent : Component
     [DataField]
     public EntityUid GridOwner;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public Region RegionData;
 }

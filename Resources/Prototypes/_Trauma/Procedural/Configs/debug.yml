@@ -1,7 +1,7 @@
 - type: proceduralConfig
   id: Debug
   chunkGenerator: !type:BoxChunkGenerator
-    regionSize: 4,4
+    regionSize: 4
     chunkDimensions: 8,8
   regionGenerator: !type:GridRegionGenerator
     regionInterval: 32,32

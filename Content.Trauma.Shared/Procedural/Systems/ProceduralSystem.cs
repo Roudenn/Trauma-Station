@@ -28,6 +28,8 @@ public sealed partial class ProceduralSystem : EntitySystem
     [Dependency] private SharedEntityEffectsSystem _effects = default!;
 
     [Dependency] private EntityQuery<ProceduralGridComponent> _proceduralGridQuery;
+    [Dependency] private EntityQuery<ProceduralRegionComponent> _proceduralRegionQuery;
+    [Dependency] private EntityQuery<ProceduralChunkComponent> _proceduralChunkQuery;
 
     private GenerateRegionsJob _regionsJob;
 
@@ -47,19 +49,10 @@ public sealed partial class ProceduralSystem : EntitySystem
     /// </summary>
     private TimeSpan _maxChunkProcessTime = TimeSpan.FromMilliseconds(30);
 
-    //private ThreadLocal<ProceduralRegionVisitor> _regionVisitors = new();
-
     public override void Initialize()
     {
         base.Initialize();
-        //_regionVisitors = new ThreadLocal<ProceduralRegionVisitor>(() => new ProceduralRegionVisitor());
-        _regionsJob = new GenerateRegionsJob(); //{ Visitors = _regionVisitors };
-    }
-
-    public override void Shutdown()
-    {
-        base.Shutdown();
-        //_regionVisitors.Dispose();
+        _regionsJob = new GenerateRegionsJob();
     }
 
     // TODO PROCEDURAL FUTURE:
@@ -101,6 +94,11 @@ public sealed partial class ProceduralSystem : EntitySystem
             GenerateChunks((gridUid, gridComp, mapGridComp), loaders);
         }
     }
+
+    // TODO PROCEDURAL (TODO PERSISTENCE):
+    // Need to exclude procedurally generated entities from game saves that didn't change their state after creation.
+    // This requires some way of change detection, for example when the entity sends its state to clients at least once.
+    // Required for persistence support in the FutureTM.
 
     private void CalculateLoadBoxes(Dictionary<MapId, List<Box2>> loadAreas)
     {

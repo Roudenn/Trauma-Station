@@ -36,9 +36,10 @@ public sealed partial class ChunkFeatureFillEffectSystem : EntityEffectSystem<Pr
             for (int y = 0; y < ent.Comp.ChunkData.Bounds.Top; y++)
             {
                 var coords = _map.GridTileToLocal(
-                    ent.Comp.GridOwner,
+                    ent.Comp.GridOwner.Value,
                     gridComp,
-                    new Vector2i(x, y) + ent.Comp.ChunkData.Position);
+                    new Vector2i(x, y))
+                    .Offset(ent.Comp.ChunkData.Position);
                 _features.SpawnFeature(args.Effect.Feature, coords, new ChunkFeatureContext(ent.Comp.ChunkData), random);
             }
         }

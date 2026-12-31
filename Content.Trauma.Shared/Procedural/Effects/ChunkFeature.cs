@@ -28,10 +28,11 @@ public sealed partial class ChunkFeatureEffectSystem : EntityEffectSystem<Proced
     protected override void Effect(Entity<ProceduralChunkComponent> ent, ref EntityEffectEvent<ChunkFeature> args)
     {
         if (!_gridQuery.TryComp(ent.Comp.GridOwner, out var gridComp)
-            || !_procedural.TryGetDeterministicRandom(ent.Comp.GridOwner, out var random))
+            || !_procedural.TryGetDeterministicRandom(ent.Comp.GridOwner, out var random)
+            || !_procedural.TryGetRegion(ent.AsNullable(), out var region))
             return;
 
-        var coords = _map.GridTileToLocal(ent.Comp.GridOwner, gridComp, ent.Comp.ChunkData.Position + ent.Comp.RegionData.GridIndices);
+        var coords = _map.GridTileToLocal(ent.Comp.GridOwner.Value, gridComp, region.GridIndices).Offset(ent.Comp.ChunkData.Position);
         _features.SpawnFeature(args.Effect.Feature, coords, new ChunkFeatureContext(ent.Comp.ChunkData), random);
     }
 }

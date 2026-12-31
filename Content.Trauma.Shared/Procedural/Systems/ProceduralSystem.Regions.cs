@@ -1,5 +1,4 @@
-﻿using System.Threading;
-using Content.Trauma.Common.Utilities;
+﻿using Content.Trauma.Common.Utilities;
 using Content.Trauma.Shared.Procedural.Components;
 using Content.Trauma.Shared.Procedural.Regions;
 using Robust.Shared.Map.Components;
@@ -53,6 +52,7 @@ public sealed partial class ProceduralSystem
             comp.GridOwner = grid.Owner;
             comp.RegionData = region;
             region.RegionEnt = ent;
+            Dirty(ent, comp);
 
             if (grid.Comp1.Config.RegionEffects != null)
                 _effects.TryApplyEffect(ent, grid.Comp1.Config.RegionEffects.Value);

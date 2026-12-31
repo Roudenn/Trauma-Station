@@ -25,6 +25,9 @@ public sealed partial class RegionTileFillEffectSystem : EntityEffectSystem<Proc
 
     protected override void Effect(Entity<ProceduralRegionComponent> ent, ref EntityEffectEvent<RegionTileFill> args)
     {
+        if (!_gridQuery.TryComp(ent.Comp.GridOwner, out var gridComp))
+            return;
+
         _cache.Clear();
         var tile = new Tile(ProtoMan.Index(args.Effect.Tile).TileId);
 
@@ -34,12 +37,16 @@ public sealed partial class RegionTileFillEffectSystem : EntityEffectSystem<Proc
             {
                 for (int x = 0; x < chunk.Bounds.Height; x++)
                 {
-                    _cache.Add((new Vector2i(x, y) + chunk.Position + ent.Comp.RegionData.GridIndices, tile));
+                    var pos = _map.TileIndicesFor(
+                        ent.Comp.GridOwner,
+                        gridComp,
+                        _map.GridTileToLocal(ent.Comp.GridOwner, gridComp, new Vector2i(x, y) + ent.Comp.RegionData.GridIndices)
+                        .Offset(chunk.Position));
+                    _cache.Add((pos, tile));
                 }
             }
         }
 
-        if (_gridQuery.TryComp(ent.Comp.GridOwner, out var gridComp))
-            _map.SetTiles((ent.Comp.GridOwner, gridComp), _cache);
+        _map.SetTiles((ent.Comp.GridOwner, gridComp), _cache);
     }
 }

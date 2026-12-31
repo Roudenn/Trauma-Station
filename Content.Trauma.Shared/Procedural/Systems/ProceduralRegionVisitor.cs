@@ -31,23 +31,23 @@ public sealed class ProceduralRegionVisitor : IChunkGeneratorVisitor<ProceduralR
             chunks[i] = new Chunk(box.Center.Floored(), box, box);
         }
 
-        return new Region(chunks, generator.AreaSize, args.GridIndices);
+        return new Region(chunks, args.GridIndices, generator.AreaSize);
     }
 
     Region IChunkGeneratorVisitor<Args>.VisitBoxGenerator(BoxChunkGenerator generator, Args args)
     {
-        var chunkCount = generator.RegionSize.X * generator.RegionSize.Y;
+        var chunkCount = generator.RegionSize * generator.RegionSize;
         var chunks = new Chunk[chunkCount];
         for (int i = 0; i < chunkCount; i++)
         {
-            var pos = new Vector2i(i % generator.RegionSize.X, i / generator.RegionSize.X) * generator.ChunkDimensions;
+            var pos = new Vector2(i % generator.RegionSize + (float)generator.RegionSize / 2, i / (float)generator.RegionSize + (float)generator.RegionSize / 2) * generator.ChunkDimensions;
             var box = Box2.CenteredAround(pos, generator.ChunkDimensions);
             chunks[i] = new Chunk(pos, (Box2i) box.Rounded(0), box);
         }
 
         return new Region(chunks,
-            (generator.ChunkDimensions + new Vector2i(generator.Steps, generator.Steps)) * generator.RegionSize,
-            args.GridIndices);
+            args.GridIndices,
+            (generator.ChunkDimensions + new Vector2i(generator.Steps, generator.Steps)) * generator.RegionSize);
     }
 
     /// <summary>

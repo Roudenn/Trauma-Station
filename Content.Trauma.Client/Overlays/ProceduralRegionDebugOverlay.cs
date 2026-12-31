@@ -12,7 +12,7 @@ public sealed class ProceduralRegionDebugOverlay : Overlay
     private readonly IEyeManager _eyeManager;
     private readonly SharedTransformSystem _xform;
 
-    public override OverlaySpace Space => OverlaySpace.ScreenSpace;
+    public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
 
     public ProceduralRegionDebugOverlay(IEntityManager entityManager, IEyeManager eyeManager, SharedTransformSystem transformSystem)
     {

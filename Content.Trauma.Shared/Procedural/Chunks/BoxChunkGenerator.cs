@@ -10,7 +10,7 @@ public sealed partial class BoxChunkGenerator : ChunkGenerator
     /// Amount of chunks on X and Y axis.
     /// </summary>
     [DataField(required: true)]
-    public Vector2i RegionSize;
+    public int RegionSize;
 
     /// <summary>
     /// Dimensions of every spawned chunk.

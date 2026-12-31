@@ -39,8 +39,9 @@ public sealed partial class ProceduralSystem
                 var chunkEnt = Spawn(null, pos);
                 var chunkComp = EnsureComp<ProceduralChunkComponent>(chunkEnt);
                 chunkComp.GridOwner = grid.Owner;
+                chunkComp.RegionOwner = region.RegionEnt;
                 chunkComp.ChunkData = chunk;
-                chunkComp.RegionData = region;
+                Dirty(chunkEnt, chunkComp);
 
                 if (grid.Comp1.Config.ChunkEffects != null)
                     _effects.TryApplyEffect(chunkEnt, grid.Comp1.Config.ChunkEffects.Value);

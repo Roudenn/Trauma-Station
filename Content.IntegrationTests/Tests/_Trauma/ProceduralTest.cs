@@ -55,7 +55,7 @@ public sealed class ProceduralTest : GameTest
 - type: proceduralConfig
   id: TestRegionConfig
   chunkGenerator: !type:BoxChunkGenerator
-    regionSize: 16,16
+    regionSize: 16
     chunkDimensions: 8,8
   regionGenerator: !type:GridRegionGenerator
     regionInterval: 128,128
@@ -65,7 +65,7 @@ public sealed class ProceduralTest : GameTest
 - type: proceduralConfig
   id: TestChunkConfigCenterWalls
   chunkGenerator: !type:BoxChunkGenerator
-    regionSize: 16,16
+    regionSize: 16
     chunkDimensions: 8,8
   regionGenerator: !type:GridRegionGenerator
     regionInterval: 128,128
@@ -76,7 +76,7 @@ public sealed class ProceduralTest : GameTest
 - type: proceduralConfig
   id: TestChunkConfigBoundaryWalls0
   chunkGenerator: !type:BoxChunkGenerator
-    regionSize: 16,16
+    regionSize: 16
     chunkDimensions: 8,8
   regionGenerator: !type:GridRegionGenerator
     regionInterval: 128,128
@@ -87,7 +87,7 @@ public sealed class ProceduralTest : GameTest
 - type: proceduralConfig
   id: TestChunkConfigBoundaryWalls1
   chunkGenerator: !type:BoxChunkGenerator
-    regionSize: 16,16
+    regionSize: 16
     chunkDimensions: 8,8
   regionGenerator: !type:GridRegionGenerator
     regionInterval: 128,128

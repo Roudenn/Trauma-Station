@@ -2,6 +2,7 @@
 using Content.Trauma.Common.Utilities;
 using Content.Trauma.Shared.Procedural.Components;
 using Content.Trauma.Shared.Procedural.Prototypes;
+using Content.Trauma.Shared.Procedural.Regions;
 using JetBrains.Annotations;
 
 namespace Content.Trauma.Shared.Procedural.Systems;
@@ -24,14 +25,36 @@ public sealed partial class ProceduralSystem
 
     [PublicAPI]
     public bool TryGetDeterministicRandom(
-        Entity<ProceduralGridComponent?> grid,
+        [NotNullWhen(true)] Entity<ProceduralGridComponent?>? grid,
         [NotNullWhen(true)] out DeterministicRandom? random)
     {
         random = null;
-        if (!_proceduralGridQuery.Resolve(grid.Owner, ref grid.Comp))
+        if (grid == null)
             return false;
 
-        random = grid.Comp.Random;
+        var gridEnt = grid.Value;
+        if (!_proceduralGridQuery.Resolve(gridEnt.Owner, ref gridEnt.Comp))
+            return false;
+
+        random = gridEnt.Comp.Random;
+        return true;
+    }
+
+    [PublicAPI]
+    public bool TryGetRegion(
+        [NotNullWhen(true)] Entity<ProceduralChunkComponent?>? grid,
+        [NotNullWhen(true)] out Region? region)
+    {
+        region = null;
+        if (grid == null)
+            return false;
+
+        var gridEnt = grid.Value;
+        if (!_proceduralChunkQuery.Resolve(gridEnt.Owner, ref gridEnt.Comp)
+            || !_proceduralRegionQuery.TryComp(gridEnt.Comp.RegionOwner, out var regionComp))
+            return false;
+
+        region = regionComp.RegionData;
         return true;
     }
 }

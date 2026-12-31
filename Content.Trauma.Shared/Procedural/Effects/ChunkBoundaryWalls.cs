@@ -47,29 +47,30 @@ public sealed partial class ChunkBoundaryWallsEffectSystem : EntityEffectSystem<
     protected override void Effect(Entity<ProceduralChunkComponent> ent, ref EntityEffectEvent<ChunkBoundaryWalls> args)
     {
         if (!_gridQuery.TryComp(ent.Comp.GridOwner, out var gridComp)
-            || !_procedural.TryGetDeterministicRandom(ent.Comp.GridOwner, out var random))
+            || !_procedural.TryGetDeterministicRandom(ent.Comp.GridOwner, out var random)
+            || !_procedural.TryGetRegion(ent.AsNullable(), out var region))
             return;
 
         var box = ent.Comp.ChunkData.Bounds.Enlarged(args.Effect.Enlargement);
-        var chunkGridCenter = ent.Comp.ChunkData.Position + ent.Comp.RegionData.GridIndices;
+        var start = _map.LocalToTile(ent.Comp.GridOwner.Value, gridComp, _map.GridTileToLocal(ent.Comp.GridOwner.Value, gridComp, region.GridIndices - box.Size / 2).Offset(ent.Comp.ChunkData.Position));
 
         for (int x = 0; x < box.Right; x++)
         {
-            SpawnWall((ent.Comp.GridOwner, gridComp), new Vector2i(x, 0) + chunkGridCenter, args.Effect.Table, random);
+            SpawnWall((ent.Comp.GridOwner.Value, gridComp), new Vector2i(x, 0) + start, args.Effect.Table, random);
         }
         for (int y = 0; y < box.Top; y++)
         {
-            SpawnWall((ent.Comp.GridOwner, gridComp), new Vector2i(0, y) + chunkGridCenter, args.Effect.Table, random);
+            SpawnWall((ent.Comp.GridOwner.Value, gridComp), new Vector2i(0, y) + start, args.Effect.Table, random);
         }
 
         for (int x = box.Right - 1; x >= 0; x--)
         {
-            SpawnWall((ent.Comp.GridOwner, gridComp), new Vector2i(x, box.Top) + chunkGridCenter, args.Effect.Table, random);
+            SpawnWall((ent.Comp.GridOwner.Value, gridComp), new Vector2i(x, box.Top) + start, args.Effect.Table, random);
         }
 
         for (int y = box.Top - 1; y >= 0; y--)
         {
-            SpawnWall((ent.Comp.GridOwner, gridComp), new Vector2i(box.Right, y) + chunkGridCenter, args.Effect.Table, random);
+            SpawnWall((ent.Comp.GridOwner.Value, gridComp), new Vector2i(box.Right, y) + start, args.Effect.Table, random);
         }
     }
 
